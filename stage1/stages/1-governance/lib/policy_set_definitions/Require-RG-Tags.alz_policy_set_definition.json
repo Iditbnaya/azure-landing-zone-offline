@@ -1,0 +1,45 @@
+{
+  "name": "Require-RG-Tags",
+  "properties": {
+    "description": "Require both project and environment tags on resource groups.",
+    "displayName": "Require project and environment tags on resource groups",
+    "metadata": {
+      "category": "Tags",
+      "version": "1.0.0"
+    },
+    "parameters": {
+      "projectTag": {
+        "defaultValue": "Project",
+        "type": "String"
+      },
+      "environmentTag": {
+        "defaultValue": "env",
+        "type": "String"
+      }
+    },
+    "policyDefinitions": [
+      {
+        "groupNames": [],
+        "parameters": {
+          "tagName": {
+            "value": "[parameters('projectTag')]"
+          }
+        },
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/96670d01-0a4d-4649-9c89-2d3abc0a5025",
+        "policyDefinitionReferenceId": "RequireProject"
+      },
+      {
+        "groupNames": [],
+        "parameters": {
+          "tagName": {
+            "value": "[parameters('environmentTag')]"
+          }
+        },
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/96670d01-0a4d-4649-9c89-2d3abc0a5025",
+        "policyDefinitionReferenceId": "RequireEnvironment"
+      }
+    ],
+    "policyType": "Custom"
+  },
+  "type": "Microsoft.Authorization/policySetDefinitions"
+}

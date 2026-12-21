@@ -1,0 +1,15 @@
+# Fill all placeholders in env/prod.tfvars. Never enter credentials.
+parent_management_group_id = "<tenant-id>"
+management_subscription_id = "<management-subscription-id>"
+location                   = "<location>"
+
+# Audit does not prevent role grants or subscription moves.
+policy_enforcement_phase = "audit"
+
+# Use the same management subscription ID as above. Review inheritance before moving it.
+subscription_placement = {
+  management = {
+    subscription_id       = "<management-subscription-id>"
+    management_group_name = "mg-platform-management"
+  }
+}

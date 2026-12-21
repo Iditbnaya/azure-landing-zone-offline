@@ -1,0 +1,21 @@
+# Req-RG-Tags checks the resource group itself, not tag inheritance on resources.
+# Require-RG-Tags references the built-in once per required tag.
+name: landing_zones_governance
+base_archetype: landing_zones
+policy_assignments_to_add: [Req-RG-Tags]
+policy_assignments_to_remove:
+- Enable-DDoS-VNET
+- Deploy-AzSqlDb-Auditing
+- Deploy-MDFC-DefSQL-AMA
+- Deploy-VM-ChangeTrack
+- Deploy-VM-Monitoring
+- Deploy-vmArc-ChangeTrack
+- Deploy-vmHybr-Monitoring
+- Deploy-VMSS-ChangeTrack
+- Deploy-VMSS-Monitoring
+policy_definitions_to_add: []
+policy_definitions_to_remove: []
+policy_set_definitions_to_add: [Require-RG-Tags]
+policy_set_definitions_to_remove: []
+role_definitions_to_add: []
+role_definitions_to_remove: []

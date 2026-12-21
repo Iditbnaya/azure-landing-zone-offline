@@ -1,0 +1,31 @@
+{
+  "type": "Microsoft.Authorization/policyAssignments",
+  "apiVersion": "2024-04-01",
+  "name": "Req-RG-Tags",
+  "location": "${default_location}",
+  "dependsOn": [],
+  "identity": {
+    "type": "None"
+  },
+  "properties": {
+    "displayName": "Require tags on resource groups (Project, env)",
+    "description": "Every resource group in Landing Zones must carry the project and environment tags.",
+    "policyDefinitionId": "/providers/Microsoft.Management/managementGroups/placeholder/providers/Microsoft.Authorization/policySetDefinitions/Require-RG-Tags",
+    "enforcementMode": "Default",
+    "nonComplianceMessages": [
+      {
+        "message": "Resource groups {enforcementMode} have all required tags (Project, env)."
+      }
+    ],
+    "parameters": {
+      "projectTag": {
+        "value": "Project"
+      },
+      "environmentTag": {
+        "value": "env"
+      }
+    },
+    "scope": "/providers/Microsoft.Management/managementGroups/placeholder",
+    "notScopes": []
+  }
+}

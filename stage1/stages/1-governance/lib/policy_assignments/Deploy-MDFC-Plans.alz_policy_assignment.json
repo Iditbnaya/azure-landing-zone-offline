@@ -1,0 +1,17 @@
+{
+  "type": "Microsoft.Authorization/policyAssignments",
+  "apiVersion": "2024-04-01",
+  "name": "Deploy-MDFC-Plans",
+  "location": "${default_location}",
+  "dependsOn": [],
+  "identity": { "type": "SystemAssigned" },
+  "properties": {
+    "displayName": "Configure Microsoft Defender for Cloud plans",
+    "description": "Configure Microsoft Defender for Cloud plans across subscriptions under the intermediate root management group.",
+    "policyDefinitionId": "/providers/Microsoft.Authorization/policySetDefinitions/f08c57cd-dbd6-49a4-a85e-9ae77ac959b0",
+    "enforcementMode": "Default",
+    "parameters": {},
+    "scope": "/providers/Microsoft.Management/managementGroups/placeholder",
+    "notScopes": []
+  }
+}

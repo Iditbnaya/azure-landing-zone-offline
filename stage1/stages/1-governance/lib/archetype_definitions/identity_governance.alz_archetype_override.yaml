@@ -1,0 +1,11 @@
+# Check inherited public IP restrictions before excluding Deny-Public-IP.
+name: identity_governance
+base_archetype: identity
+policy_assignments_to_add: []
+policy_assignments_to_remove: [Deny-Public-IP]
+policy_definitions_to_add: []
+policy_definitions_to_remove: []
+policy_set_definitions_to_add: []
+policy_set_definitions_to_remove: []
+role_definitions_to_add: []
+role_definitions_to_remove: []

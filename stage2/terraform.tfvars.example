@@ -1,0 +1,82 @@
+# Edit this file only. Replace active <...> fields; uncomment only selected options.
+# Never enter passwords, access keys, tokens or private keys.
+
+# 1. Required | Azure portal > Subscriptions > Overview (both in one directory)
+tenant_id             = "<Directory ID>"
+tools_subscription_id = "<Subscription ID for new resources>"
+hub_subscription_id   = "<Subscription ID hosting the existing hub and DNS>"
+location              = "<Azure region code without spaces>"
+location_short        = "<Short lowercase region abbreviation>"
+tags                  = { Project = "<Project tag>", env = "<Environment tag>" }
+
+# 2. Required | Network team: approved, non-overlapping IPv4 allocations
+vnet_address_space = ["<Tools VNet CIDR>"]
+subnets = {
+  agents            = "<Agent subnet CIDR even without compute>"
+  private_endpoints = "<Private endpoint subnet CIDR>"
+  managed_pool      = "" # Dedicated subnet CIDR only for mdp
+}
+# Copy full IDs from each existing resource > Properties > Resource ID.
+virtual_hub_id = "<Virtual Hub resource ID>"
+private_dns_zone_ids = {
+  blob = "<Resource ID of privatelink.blob.core.windows.net>"
+}
+internet_security_enabled      = false # Required explicit decision; true only with network owner approval
+dns_servers                    = []    # Empty uses Azure DNS; otherwise enter resolver addresses
+link_vnet_to_private_dns_zones = true  # Disable only with working central DNS forwarding
+
+# 3. Required | New globally unique name; Entra ID > Groups > Overview > Object ID
+state_storage_account_name   = "<3-24 lowercase letters or digits>"
+state_operator_principal_ids = ["<Authorized state operator group object ID>"]
+state_storage_replication    = "ZRS" # LRS or ZRS; confirm regional support
+# state_containers = ["tfstate"] # At least one unique nonblank name; first selects the backend container
+bootstrap_allowed_public_ips = [] # Keep public access disabled
+
+# 4. Optional | No pipeline privileges or agent machines on the first run.
+# For identities or mdp, replace null with the object below (remove leading #).
+# Use Organization settings and Project settings. Verify the federation issuer
+# and subject with the service connection owner before granting any role.
+azure_devops = null
+# azure_devops = {
+#   organization_name = "<Organization name>"
+#   organization_id   = "<Organization GUID, not directory ID>"
+#   project_name      = "<Project name>"
+# }
+pipeline_identities = {
+  # Use distinct keys and unique service connection names (case-insensitive).
+  # plan = {
+  #   service_connection_name = "<Service connection name>"
+  #   identity_name           = "id-example-plan" # Optional Azure name only; defaults to id-<service_connection_name>
+  #   state_access            = false # Default false; true grants Storage Blob Data Contributor
+  #   role_assignments = {
+  #     read = { scope = "<Full approved scope ID>", role_definition_name = "Reader" }
+  #   }
+  # }
+}
+
+# 5. Optional | Change none only after verifying quotas, egress and image readiness.
+agent_platform = "none" # Default none; opt in to vmss or mdp
+# agent_vm_size                      = "<Approved VM size>"
+# agent_max_count                    = 1 # Positive integer for mdp only
+# agent_image_id                     = "<Full Compute Gallery image ID ending in /versions/1.0.0>"
+# agent_admin_ssh_public_key         = "<VMSS administrator public SSH key only>"
+# devops_infrastructure_principal_id = "<MDP enterprise application object ID>"
+
+# 6. Optional | Before first deployment only. Later changes can replace resources.
+# Uncomment both braces and only the names you need. Omitted keys keep defaults.
+# Use new, distinct resource groups. No adoption or shared groups.
+# resource_names = {
+#   network_rg               = "rg-example-network"
+#   state_rg                 = "rg-example-state"
+#   identity_rg              = "rg-example-identity"
+#   agents_rg                = "rg-example-agents" # vmss or mdp only
+#   tools_vnet               = "vnet-example-tools"
+#   agents_subnet            = "snet-example-agents"
+#   managed_pool_subnet      = "snet-example-pool" # mdp only
+#   private_endpoints_subnet = "snet-example-private"
+#   agents_nsg               = "nsg-example-agents"
+#   private_endpoints_nsg    = "nsg-example-private"
+#   hub_connection           = "conn-example-tools"
+#   blob_private_endpoint    = "pe-example-blob"
+#   vmss                     = "vmss-example-agents" # vmss only
+# }

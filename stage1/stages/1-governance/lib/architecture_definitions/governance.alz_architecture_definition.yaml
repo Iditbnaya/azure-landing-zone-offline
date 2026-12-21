@@ -1,0 +1,61 @@
+# Local archetype overrides are defined in ../archetype_definitions.
+name: governance
+management_groups:
+  - id: mg-alz
+    display_name: Azure Landing Zones
+    archetypes: [root_governance]
+    parent_id: null
+    exists: false
+
+  - id: mg-platform
+    display_name: Platform
+    archetypes: [platform_governance]
+    parent_id: mg-alz
+    exists: false
+  - id: mg-platform-management
+    display_name: Management
+    archetypes: [management]
+    parent_id: mg-platform
+    exists: false
+  - id: mg-platform-connectivity
+    display_name: Connectivity
+    archetypes: [connectivity_governance]
+    parent_id: mg-platform
+    exists: false
+  - id: mg-platform-identity
+    display_name: Identity
+    archetypes: [identity_governance]
+    parent_id: mg-platform
+    exists: false
+  - id: mg-platform-security
+    display_name: Security
+    archetypes: [security]
+    parent_id: mg-platform
+    exists: false
+
+  - id: mg-landingzones
+    display_name: Landing Zones
+    archetypes: [landing_zones_governance]
+    parent_id: mg-alz
+    exists: false
+  - id: mg-corp
+    display_name: Corp
+    archetypes: [corp_governance]
+    parent_id: mg-landingzones
+    exists: false
+  - id: mg-online
+    display_name: Online
+    archetypes: [online]
+    parent_id: mg-landingzones
+    exists: false
+
+  - id: mg-sandbox
+    display_name: Sandbox
+    archetypes: [sandbox]
+    parent_id: mg-alz
+    exists: false
+  - id: mg-decommissioned
+    display_name: Decommissioned
+    archetypes: [decommissioned]
+    parent_id: mg-alz
+    exists: false
