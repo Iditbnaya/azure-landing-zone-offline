@@ -1,0 +1,34 @@
+{
+  "type": "Microsoft.Authorization/policyAssignments",
+  "apiVersion": "2022-06-01",
+  "name": "Enforce-ALZ-Decomm",
+  "location": "${default_location}",
+  "dependsOn": [],
+  "properties": {
+    "description": "Allow only approved resource types in decommissioned subscriptions",
+    "displayName": "Allow only approved resource types in decommissioned subscriptions",
+    "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/a08ec900-254a-4555-9bf5-e42af04b5c5c",
+    "enforcementMode": "Default",
+    "parameters": {
+      "listOfResourceTypesAllowed": {
+        "value": [
+          "microsoft.consumption/tags",
+          "microsoft.authorization/roleassignments",
+          "microsoft.authorization/roledefinitions",
+          "microsoft.authorization/policyassignments",
+          "microsoft.authorization/locks",
+          "microsoft.authorization/policydefinitions",
+          "microsoft.authorization/policysetdefinitions",
+          "microsoft.resources/tags",
+          "microsoft.authorization/roleeligibilityschedules",
+          "microsoft.authorization/roleeligibilityscheduleinstances",
+          "microsoft.authorization/roleassignmentschedules",
+          "microsoft.authorization/roleassignmentscheduleinstances"
+        ]
+      }
+    },
+    "scope": "/providers/Microsoft.Management/managementGroups/placeholder",
+    "notScopes": [],
+    "definitionVersion": "1.*.*"
+  }
+}

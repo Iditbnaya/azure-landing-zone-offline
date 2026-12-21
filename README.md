@@ -2,7 +2,7 @@
 
 Build a management group hierarchy and policy baseline, then connect a tools network to an existing Azure Virtual WAN hub and provision private Terraform state storage. The two stages have separate configurations, approvals and state files.
 
-**Deploying from a restricted workstation?** [Download the latest ALZ-Deployment.zip](https://github.com/Iditbnaya/azure-landing-zone-offline/releases/latest/download/ALZ-Deployment.zip) from a connected machine, not GitHub's automatic *Source code (zip)*. Confirm the [release version and SHA-256](https://github.com/Iditbnaya/azure-landing-zone-offline/releases/latest) match the approved version before and after transfer. For a specific version, use both assets from the same release.
+**New installations only.** The v1.0.0 release does not contain this built-in-only policy baseline. Use an approved [release](https://github.com/Iditbnaya/azure-landing-zone-offline/releases) explicitly containing these changes, not GitHub's automatic *Source code (zip)*. Verify the deployment ZIP and SHA-256 before and after transfer. Do not apply this revision to existing state; review the [coverage changes and migration guidance](docs/policy-definitions.md) first.
 
 See [third-party notices and provider sources](stage1/THIRD-PARTY-NOTICES.md) for both stages.
 
@@ -21,14 +21,14 @@ The [architecture](stage1/stages/1-governance/lib/architecture_definitions/gover
 
 ```text
 Existing parent management group
-└── mg-alz (12)
+└── mg-alz (11)
     ├── mg-platform (32)
     │   ├── mg-platform-management (0)
     │   ├── mg-platform-connectivity (0)
-    │   ├── mg-platform-identity (3)
+    │   ├── mg-platform-identity (1)
     │   └── mg-platform-security (0)
-    ├── mg-landingzones (44)
-    │   ├── mg-corp (4)
+    ├── mg-landingzones (42)
+    │   ├── mg-corp (3)
     │   └── mg-online (0)
     ├── mg-sandbox (1)
     └── mg-decommissioned (1)
@@ -36,12 +36,12 @@ Existing parent management group
 
 | Object | Reference deployment | What it means |
 | --- | ---: | --- |
-| [Custom initiatives](docs/policy-definitions.md) | 45 | Sets of rules: 44 at `mg-alz` and one at `mg-landingzones`. Azure built-ins are referenced, not recreated. |
-| [Direct policy assignments](docs/policy-assignments.md) | 97 | An assignment targets one policy or initiative. Descendants can inherit it even with zero direct assignments. |
+| [Custom initiatives](docs/policy-definitions.md) | 35 | 34 at `mg-alz` and one at `mg-landingzones`. All members are Azure built-ins. No individual policy definitions are created. |
+| [Direct policy assignments](docs/policy-assignments.md) | 91 | 19 built-in policy assignments, 7 built-in initiative assignments and 65 custom initiative assignments. |
 | Custom role definitions | 5 | Reusable sets of Azure permissions. |
-| Policy role assignments | 110 | Grants for policy identities in the reference deployment. Review the actual scopes and roles in your plan. |
+| Policy role assignments | See plan | Review roles and scopes for the remaining policy identities. |
 
-**`audit` is not a dry run.** In this baseline, 56 assignments already use `DoNotEnforce` and the audit phase changes 10 more, for 66 total. The other 31 use `Default`, which follows the configured policy effects, not necessarily a deny. The `enforce` phase removes the extra audit overrides; it does not force all rules to deny. Check the [assignment table](docs/policy-assignments.md) before changing phases. Inherited policies outside this project still apply.
+**`audit` is not a dry run.** In this baseline, 56 assignments already use `DoNotEnforce` and the audit phase changes 9 more, for 65 total. The other 26 use `Default`, which follows the configured policy effects, not necessarily a deny. The `enforce` phase removes the extra audit overrides; it does not force all rules to deny. Check the [assignment table](docs/policy-assignments.md) before changing phases. Inherited policies outside this project still apply.
 
 ## Stage 2: what is created
 

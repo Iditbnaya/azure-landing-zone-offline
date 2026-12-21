@@ -2,7 +2,7 @@
 name: identity_governance
 base_archetype: identity
 policy_assignments_to_add: []
-policy_assignments_to_remove: [Deny-Public-IP]
+policy_assignments_to_remove: [Deny-Public-IP, Deny-MgmtPorts-Internet, Deny-Subnet-Without-Nsg]
 policy_definitions_to_add: []
 policy_definitions_to_remove: []
 policy_set_definitions_to_add: []

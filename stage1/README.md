@@ -6,7 +6,9 @@
 
 ## 1. Scope and prerequisites
 
-Terraform creates 11 management groups under the Tenant Root Group, starting at `mg-alz`, plus policy definitions, initiatives, assignments, role definitions and role assignments. It does not edit existing root policy assignments or create subscriptions. Root policies and permissions still apply through inheritance. This stage does not build networking, monitoring, agents or remote state storage.
+Terraform creates 11 management groups under the Tenant Root Group, starting at `mg-alz`, plus 35 custom initiatives containing only Azure built-in policies, 91 assignments, role definitions and role assignments. It creates no individual policy definitions. It does not edit existing root policy assignments or create subscriptions. Root policies and permissions still apply through inheritance. This stage does not build networking, monitoring, agents or remote state storage.
+
+**Not an in-place upgrade from v1.0.0.** Review the [omitted controls](../docs/policy-definitions.md) before approval, especially management ports, subnet NSGs, sandbox peering and VM shutdown. The previous release has different policies. Do not use its package or apply this revision over its state.
 
 - **Release ZIP:** verify the approved version and SHA-256 before transfer and after receipt. Extract the whole outer archive to a short, writable, encrypted, access-restricted local path outside sync folders. Keep the directory structure, hidden lockfiles, local modules and ALZ library. Leave the Windows and Linux x64 provider ZIPs packed in `stage1/vendor/providers`. The release includes the neutral `stage1/stages/1-governance/env/prod.tfvars` under its actual filename.
 - **Git checkout or generated source ZIP:** not the offline release. Git has `stages/1-governance/env/prod.tfvars.example` and **no `vendor/providers` mirror**. Prefer the release. Otherwise, in a separate protected deployment copy, copy the example beside itself as `prod.tfvars` (remove only `.example`) and restore the complete matching `stage1/vendor/providers` tree from the verified release. Do not use Stage 2's mirror or regenerate the lockfile.
@@ -29,7 +31,7 @@ Edit only `stages/1-governance/env/prod.tfvars` in the deployment copy. Replace 
 
 The default destination is `mg-alz` → `mg-platform` → `mg-platform-management`. **If no move is approved on first installation**, replace the entire `subscription_placement` map, including its closing brace, with `subscription_placement = {}`. Do not append a duplicate or remove the top-level subscription ID. Changing placement after an apply can itself move a subscription; it is not an undo switch.
 
-**Audit is not a dry run.** The [audit overrides](stages/1-governance/locals.tf) add 10 assignments to the 56 already set to `DoNotEnforce` in this baseline. Other policies, including inherited denies, can still enforce. Apply still creates resources, grants permissions and performs configured moves. For example, `Req-RG-Tags` at `mg-landingzones` reports missing `Project` or `env` in audit; in `enforce` it can deny resource group creation or updates. Review compliance, exceptions and remediation with owners before separately planning a switch to `enforce`.
+**Audit is not a dry run.** The [audit overrides](stages/1-governance/locals.tf) add 9 assignments to the 56 already set to `DoNotEnforce` in this baseline. Other policies, including inherited denies, can still enforce. Apply still creates resources, grants permissions and performs configured moves. For example, `Req-RG-Tags` at `mg-landingzones` reports missing `Project` or `env` in audit; in `enforce` it can deny resource group creation or updates. Review compliance, exceptions and remediation with owners before separately planning a switch to `enforce`.
 
 ## 3. Sign in and choose one path
 

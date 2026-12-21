@@ -1,0 +1,34 @@
+{
+  "type": "Microsoft.Authorization/policyAssignments",
+  "apiVersion": "2022-06-01",
+  "name": "Enforce-ALZ-Sandbox",
+  "location": "${default_location}",
+  "dependsOn": [],
+  "properties": {
+    "description": "Restrict sandbox network resource types",
+    "displayName": "Restrict sandbox network resource types",
+    "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/6c112d4e-5bc7-47ae-a041-ea2d9dccd749",
+    "enforcementMode": "Default",
+    "parameters": {
+      "listOfResourceTypesNotAllowed": {
+        "value": [
+          "microsoft.network/expressroutecircuits",
+          "microsoft.network/expressroutegateways",
+          "microsoft.network/expressrouteports",
+          "microsoft.network/virtualwans",
+          "microsoft.network/virtualhubs",
+          "microsoft.network/vpngateways",
+          "microsoft.network/p2svpngateways",
+          "microsoft.network/vpnsites",
+          "microsoft.network/virtualnetworkgateways"
+        ]
+      },
+      "effect": {
+        "value": "Deny"
+      }
+    },
+    "scope": "/providers/Microsoft.Management/managementGroups/placeholder",
+    "notScopes": [],
+    "definitionVersion": "2.*.*"
+  }
+}

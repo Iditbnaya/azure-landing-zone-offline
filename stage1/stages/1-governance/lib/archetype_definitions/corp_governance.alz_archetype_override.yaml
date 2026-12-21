@@ -2,7 +2,7 @@
 name: corp_governance
 base_archetype: corp
 policy_assignments_to_add: []
-policy_assignments_to_remove: [Deploy-Private-DNS-Zones]
+policy_assignments_to_remove: [Deploy-Private-DNS-Zones, Audit-PeDnsZones]
 policy_definitions_to_add: []
 policy_definitions_to_remove: []
 policy_set_definitions_to_add: []

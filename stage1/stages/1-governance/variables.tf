@@ -43,7 +43,16 @@ variable "policy_enforcement_phase" {
 variable "policy_assignments_to_modify" {
   type        = any
   default     = {}
-  description = "Extra per-assignment changes, same schema as the avm-ptn-alz input of the same name. Merged over the phase defaults."
+  description = "Extra per-assignment changes merged over phase defaults. Assignment targets are fixed by the built-in-only library."
+
+  validation {
+    condition = alltrue(flatten([
+      for group in var.policy_assignments_to_modify : [
+        for assignment in group.policy_assignments : try(assignment.policy_definition_id, null) == null
+      ]
+    ]))
+    error_message = "Do not override policy_definition_id. Only the reviewed targets in the governance library are supported."
+  }
 }
 
 # ---------------------------------------------------------------- placement

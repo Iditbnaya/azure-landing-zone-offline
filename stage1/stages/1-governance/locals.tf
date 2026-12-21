@@ -28,8 +28,7 @@ locals {
       "Deploy-MDFC-OssDb",
     ]
     (local.mg.landingzones) = [
-      "Deny-Subnet-Without-Nsg", # blocks azurerm_subnet + separate NSG association; spoke module must create subnets with NSG inline
-      "Deny-IP-forwarding",      # confirm AKS network plugin (CNI Overlay) before enforcing
+      "Deny-IP-forwarding", # confirm AKS network plugin (CNI Overlay) before enforcing
       "Enforce-ASR",
       "Deploy-VM-Backup",
       "Req-RG-Tags", # Deny - tag existing RGs first
