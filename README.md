@@ -36,7 +36,6 @@ Existing parent management group
 
 | Object | Reference deployment | What it means |
 | --- | ---: | --- |
-| [Custom policy definitions](docs/policy-definitions.md) | 151 | Individual rules made available at `mg-alz`. Defining a rule does not assign it. |
 | [Custom initiatives](docs/policy-definitions.md) | 45 | Sets of rules: 44 at `mg-alz` and one at `mg-landingzones`. Azure built-ins are referenced, not recreated. |
 | [Direct policy assignments](docs/policy-assignments.md) | 97 | An assignment targets one policy or initiative. Descendants can inherit it even with zero direct assignments. |
 | Custom role definitions | 5 | Reusable sets of Azure permissions. |
