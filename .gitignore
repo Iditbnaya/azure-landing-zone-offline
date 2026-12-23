@@ -1,7 +1,10 @@
 .terraform/
 .alzlib/
-vendor/providers/
 *.zip
+!/stage1/vendor/providers/registry.terraform.io/*/*/terraform-provider-*_amd64.zip
+!/stage2/vendor/providers/registry.terraform.io/*/*/terraform-provider-*_amd64.zip
+.terraform-offline.rc
+*.tfrc
 *.tfvars
 *.tfvars.json
 *.tfstate*

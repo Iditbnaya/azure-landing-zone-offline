@@ -2,7 +2,7 @@
 
 Build a management group hierarchy and policy baseline, then connect a tools network to an existing Azure Virtual WAN hub and provision private Terraform state storage. The two stages have separate configurations, approvals and state files.
 
-**New installations only.** The v1.0.0 release does not contain this built-in-only policy baseline. Use an approved [release](https://github.com/Iditbnaya/azure-landing-zone-offline/releases) explicitly containing these changes, not GitHub's automatic *Source code (zip)*. Verify the deployment ZIP and SHA-256 before and after transfer. Do not apply this revision to existing state; review the [coverage changes and migration guidance](docs/policy-definitions.md) first.
+**New installations only.** Use an approved checkout or deployment ZIP containing this built-in-only policy baseline, not v1.0.0. Verify the commit or ZIP SHA-256 before and after transfer. Do not apply this revision to existing state; review the [coverage changes and migration guidance](docs/policy-definitions.md) first.
 
 See [third-party notices and provider sources](stage1/THIRD-PARTY-NOTICES.md) for both stages.
 
@@ -10,7 +10,7 @@ Offline refers to Terraform dependencies. The workstation still needs Microsoft 
 
 ## First deployment
 
-1. Extract the outer ZIP to a short, encrypted, non-synchronized path. Leave provider ZIPs packed. If any resources were deployed previously, including a partial deployment, stop and recover the original state and configuration first.
+1. Clone or extract the outer ZIP to a short, encrypted, non-synchronized path (for example `C:\ALZ`). Leave provider ZIPs packed. If any resources were deployed previously, including a partial deployment, stop and recover the original state and configuration first. For a fresh checkout, copy both `.tfvars.example` files beside themselves without the `.example` suffix. Never overwrite populated inputs.
 2. [Stage 1 — Governance](stage1/README.md): fill in `stage1/stages/1-governance/env/prod.tfvars`. Review the hierarchy, inherited policies, role grants and subscription placement. **The template moves the existing management subscription** to `mg-platform-management`. Set `subscription_placement = {}` before the first plan if no move is approved.
 3. Preview with `-PlanOnly` or the manual Terraform plan. Review the target tenant and every change before applying. Verify the result, back up Stage 1 state securely and confirm a repeat plan shows no changes.
 4. [Stage 2 — Tools network and storage](stage2/README.md): confirm the network, DNS, permissions and storage decisions below. Fill in `stage2/terraform.tfvars`. Start a clean shell and repeat the preview, approval and verification process with separate state.
@@ -62,4 +62,4 @@ This example totals **16 Terraform-managed resources** with one DNS link, one co
 
 Keep both state files, populated inputs, plans and logs outside Git. Never unpack a new release over an active deployment. Compare versions in a separate directory, preserve the correct backend and state for each stage, then review a normal Terraform plan with the deployment owner. The Stage 2 launcher is for first installation only.
 
-The source tree includes local modules, the ALZ library, lockfiles and neutral [Stage 1](stage1/stages/1-governance/env/prod.tfvars.example) and [Stage 2](stage2/terraform.tfvars.example) examples. To assemble a deployment copy, remove only the `.example` suffix on those two files and restore each stage's matching `vendor/providers` mirror from a verified package. Keep all 10 Stage 1 and 4 Stage 2 provider archives in their original relative paths. Validate both stages offline against their read-only lockfiles before releasing. Never package a directory that has been used for deployment.
+The source tree includes local modules, the ALZ library, lockfiles, both provider mirrors and neutral [Stage 1](stage1/stages/1-governance/env/prod.tfvars.example) and [Stage 2](stage2/terraform.tfvars.example) examples. Package only tracked files from a clean checkout plus copies of these two templates without the `.example` suffix. Keep all 10 Stage 1 and 4 Stage 2 provider archives in their original relative paths. Validate both stages offline against their read-only lockfiles before releasing. Never package a directory that has been used for deployment.
